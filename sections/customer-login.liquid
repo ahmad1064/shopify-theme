@@ -1,0 +1,34 @@
+<section class="customer-login-page">
+  <div class="customer-login-container">
+    <h1>{{ 'customers.login.title' | t }}</h1>
+    <form method="post" action="{{ routes.account_login_url }}" accept-charset="UTF-8" class="customer-login-form">
+      <input type="hidden" name="form_type" value="customer_login">
+      <input type="hidden" name="utf8" value="✓">
+
+      <label for="CustomerEmail">{{ 'customers.login.email' | t }}</label>
+      <input type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" autocapitalize="off" autocorrect="off" required>
+
+      <label for="CustomerPassword">{{ 'customers.login.password' | t }}</label>
+      <input type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required>
+
+      <button type="submit">{{ 'customers.login.submit' | t }}</button>
+    </form>
+
+    <p class="customer-login-register">
+      Don't have an account? <a href="{{ routes.account_register_url }}">Create one</a>
+    </p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer login",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Customer login"
+    }
+  ]
+}
+{% endschema %}

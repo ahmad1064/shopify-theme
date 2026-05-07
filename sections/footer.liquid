@@ -1,0 +1,148 @@
+<footer class="footer">
+  <div class="footer__container">
+    <div class="footer__section footer__brand">
+      <h3>{{ shop.name }}</h3>
+      <p>Your go-to store for IronPulse products. Stay strong and fit!</p>
+    </div>
+    <div class="footer__section footer__links">
+      <h4>Quick Links</h4>
+      <ul>
+        {% for link in section.settings.menu.links %}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="footer__section footer__contact">
+      <h4>Contact Us</h4>
+      <p>Email: support@ironpulse.com</p>
+      <p>Phone: (123) 456-7890</p>
+    </div>
+    <div class="footer__section footer__social">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="#" class="social-icon">Facebook</a>
+        <a href="#" class="social-icon">Instagram</a>
+        <a href="#" class="social-icon">Twitter</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="footer__copyright">
+      &copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}, {{ powered_by_link }}
+    </div>
+    <div class="footer__payment">
+      {% if section.settings.show_payment_icons %}
+        {% for type in shop.enabled_payment_types %}
+          {{ type | payment_type_svg_tag }}
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: #333;
+    color: #fff;
+    padding: 40px 20px;
+    font-family: Arial, sans-serif;
+  }
+  .footer__container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer__section {
+    flex: 1;
+    min-width: 200px;
+    margin-bottom: 20px;
+  }
+  .footer__brand h3 {
+    margin: 0 0 10px 0;
+    color: #ff6b35;
+  }
+  .footer__brand p {
+    margin: 0;
+    font-size: 14px;
+  }
+  .footer__links h4,
+  .footer__contact h4,
+  .footer__social h4 {
+    margin: 0 0 10px 0;
+    color: #ff6b35;
+  }
+  .footer__links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .footer__links li {
+    margin-bottom: 5px;
+  }
+  .footer__links a,
+  .footer__contact p,
+  .social-icon {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .footer__links a:hover,
+  .social-icon:hover {
+    color: #ff6b35;
+  }
+  .social-icons {
+    display: flex;
+    gap: 10px;
+  }
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #555;
+    padding-top: 20px;
+    margin-top: 20px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .footer__copyright {
+    font-size: 12px;
+  }
+  .footer__copyright a {
+    color: #ff6b35;
+  }
+  .footer__payment {
+    display: flex;
+    gap: 10px;
+  }
+  @media (max-width: 768px) {
+    .footer__container {
+      flex-direction: column;
+    }
+    .footer__bottom {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "t:general.footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "t:labels.show_payment_icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

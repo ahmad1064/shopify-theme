@@ -1,0 +1,555 @@
+{% comment %}
+  IronPulse Gym Store Homepage
+{% endcomment %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue:wght@400&family=Oswald:wght@300;400;500;600;700&display=swap');
+
+  .homepage {
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.03"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.02"/><circle cx="50" cy="10" r="0.5" fill="%23ffffff" opacity="0.04"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .hero-text {
+    color: white;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 400;
+    line-height: 0.9;
+    margin: 0 0 24px;
+    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -2px;
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin: 0 0 32px;
+    max-width: 500px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(255, 107, 53, 0.4);
+    background: linear-gradient(135deg, #e55a2b 0%, #e67e3a 100%);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: white;
+    border: 2px solid #e2e8f0;
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .hero-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-product {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3));
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* Stats Section */
+  .stats-section {
+    background: #ffffff;
+    padding: 80px 24px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .stats-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    text-align: center;
+  }
+
+  .stat-item {
+    padding: 20px;
+  }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    font-weight: 400;
+    color: #ff6b35;
+    margin: 0 0 8px;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 1.1rem;
+    color: #374151;
+    font-weight: 600;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Featured Products */
+  .featured-section {
+    background: #f8fafc;
+    padding: 100px 24px;
+  }
+
+  .featured-container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .section-subtitle {
+    font-size: 1.2rem;
+    color: #6b7280;
+    margin: 0;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .product-card {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  }
+
+  .product-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    background: #f1f5f9;
+  }
+
+  .product-content {
+    padding: 24px;
+  }
+
+  .product-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 8px;
+  }
+
+  .product-price {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #ff6b35;
+    margin: 0 0 16px;
+  }
+
+  .product-description {
+    color: #6b7280;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* CTA Section */
+  .cta-section {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    padding: 100px 24px;
+    text-align: center;
+    color: white;
+  }
+
+  .cta-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    font-weight: 400;
+    margin: 0 0 24px;
+    line-height: 1;
+  }
+
+  .cta-text {
+    font-size: 1.3rem;
+    color: #cbd5e1;
+    margin: 0 0 40px;
+    line-height: 1.6;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .hero-content {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .hero-title {
+      font-size: 4rem;
+    }
+
+    .products-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-section {
+      min-height: auto;
+      padding: 80px 0;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+    }
+
+    .hero-buttons {
+      justify-content: center;
+    }
+
+    .stats-container {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+    }
+
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .stats-container {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-buttons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      text-align: center;
+    }
+  }
+</style>
+
+<!-- Hero Section -->
+<section class="homepage">
+  <section class="hero-section">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">Premium Fitness Equipment</div>
+        <h1 class="hero-title">IronPulse</h1>
+        <p class="hero-subtitle">Transform your body with premium gym equipment designed for serious athletes. Build strength, power, and confidence with gear that performs as hard as you do.</p>
+        <div class="hero-buttons">
+          <a href="/collections/all" class="btn-primary">Shop Now</a>
+          <a href="/pages/contact-us" class="btn-secondary">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://png.pngtree.com/png-clipart/20240905/original/pngtree-gym-fitness-t-shirts-design-it-never-gets-easier-you-just-png-image_15938057.png" alt="Premium Dumbbells" class="hero-product">
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="stats-container">
+      <div class="stat-item">
+        <div class="stat-number">10K+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Premium Products</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Customer Support</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured-section">
+    <div class="featured-container">
+      <div class="section-header">
+        <h2 class="section-title">Featured Equipment</h2>
+        <p class="section-subtitle">Discover our most popular fitness gear, trusted by athletes worldwide</p>
+      </div>
+
+      <div class="products-grid">
+        {% for product in collections.all.products %}
+          <a href="{{ product.url }}" class="product-card">
+            {% if product.featured_image %}
+              <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title }}" class="product-image">
+            {% else %}
+              <div class="product-image" style="background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #6b7280;">No Image</div>
+            {% endif %}
+            <div class="product-content">
+              <h3 class="product-title">{{ product.title }}</h3>
+              <div class="product-price">{{ product.price | money }}</div>
+              <p class="product-description">{{ product.description | strip_html | truncatewords: 20 }}</p>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-container">
+      <h2 class="cta-title">Ready to Start Your Fitness Journey?</h2>
+      <p class="cta-text">Join thousands of athletes who trust IronPulse for their training needs. Get premium equipment delivered to your door.</p>
+      <div class="cta-buttons">
+        <a href="/collections/all" class="btn-primary">Browse All Products</a>
+        <a href="/pages/contact-us" class="btn-secondary">Contact Us</a>
+      </div>
+    </div>
+  </section>
+</section>
+    <p>{{ 'Follow best practices' | link_to: 'https://shopify.dev/docs/storefronts/themes/best-practices' }}</p>
+  </div>
+</div>
+
+{% stylesheet %}
+  .welcome {
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    background-color: #f6f6f7;
+    padding: 72px 0;
+  }
+
+  .welcome-content {
+    grid-column: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 0 24px;
+  }
+
+  .welcome-description {
+    max-width: 80ch;
+    line-height: 1.4;
+    margin-top: 1.5rem;
+  }
+
+  .icon {
+    width: 300px;
+  }
+
+  .highlights {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 50px;
+  }
+
+  @media (max-width: 1100px) {
+    .highlights {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .highlight {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px;
+    border-radius: 8px;
+    background-color: #eef3ff;
+    color: rgb(92, 95, 98);
+    line-height: 1.4;
+  }
+
+  .highlight > * + * {
+    margin-top: 1rem;
+  }
+
+  .highlight h3 {
+    font-size: 1rem;
+    color: rgb(32, 34, 35);
+  }
+
+  .highlight-description {
+    flex: 1 1;
+  }
+
+  .highlight a {
+    display: flex;
+    width: fit-content;
+    background-color: rgb(250, 251, 251);
+    box-shadow: rgba(0, 0, 0, 0.2) 0px -3px 0px 0px inset, rgba(255, 255, 255, 0.9) 0px 2px 0px 0px inset;
+    border: 1px solid rgb(140, 145, 150);
+    border-radius: 4px;
+    color: rgb(92, 95, 98);
+    padding: 3px 10px 5px;
+    text-decoration: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hello World",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Hello World Template",
+      "category": "Demo"
+    }
+  ]
+}
+{% endschema %}

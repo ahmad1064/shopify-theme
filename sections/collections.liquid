@@ -1,0 +1,149 @@
+{% comment %}
+  This section is used in the list-collections template to render a list of
+  collections.
+
+  https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
+{% endcomment %}
+
+<style>
+  .collections {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 18px 40px;
+  }
+
+  .collections-title {
+    margin: 0 auto 32px;
+    max-width: 980px;
+    text-align: center;
+    font-size: 2.1rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: #111827;
+  }
+
+  .collection-card {
+    display: block;
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+    text-decoration: none;
+    color: inherit;
+    min-height: 100%;
+  }
+
+  .collection-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 28px 64px rgba(15, 23, 42, 0.14);
+  }
+
+  .collection-card__image {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 3 / 2;
+    min-height: 190px;
+    background: #f6f7fb;
+  }
+
+  .collection-card__content {
+    padding: 24px;
+  }
+
+  .collection-card__content p:first-child {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #111827;
+  }
+
+  .collection-card__content p:last-child {
+    margin: 0;
+    color: #475569;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 1024px) {
+    .collections {
+      grid-template-columns: repeat(2, minmax(240px, 1fr));
+      gap: 22px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .collections {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 0 14px 32px;
+    }
+
+    .collection-card__content {
+      padding: 20px;
+    }
+  }
+</style>
+
+<h1 class="collections-title">{{ 'collections.title' | t }}</h1>
+
+<div
+  class="collections {{ section.settings.grid_item_width }}"
+  style="--grid-gap: {{ section.settings.grid_gap }}px"
+>
+  {% for collection in collections %}
+    <a class="collection-card" href="{{ collection.url }}">
+      {% if collection.featured_image %}
+        {% render 'image',
+          class: 'collection-card__image',
+          image: collection.featured_image,
+          width: 600,
+          height: 600,
+          crop: 'center'
+        %}
+      {% endif %}
+
+      <div class="collection-card__content">
+        <p>{{ collection.title }}</p>
+
+        {% if collection.description %}
+          <p>{{ collection.description | strip_html | truncatewords: 15 }}</p>
+        {% endif %}
+      </div>
+    </a>
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "t:general.collections_grid",
+  "settings": [
+    {
+      "type": "select",
+      "id": "grid_item_width",
+      "label": "t:labels.grid_item_width",
+      "options": [
+        { "value": "collections--compact", "label": "t:options.size.small" },
+        { "value": "collections--full", "label": "t:options.size.large" }
+      ],
+      "default": "collections--full"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "t:labels.grid_gap",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "default": 10
+    }
+  ],
+  "presets": [{ "name": "t:general.collections_grid" }]
+}
+{% endschema %}

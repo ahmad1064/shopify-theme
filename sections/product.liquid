@@ -1,0 +1,332 @@
+{% comment %}
+  Ecommerce Product Page - Image on left, details on right
+{% endcomment %}
+
+<style>
+  .product-container {
+    display: flex;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  .product-image-section {
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .product-image-wrapper {
+    width: 100%;
+    background: #f5f5f5;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-details-section {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .product-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 15px 0;
+    line-height: 1.2;
+  }
+
+  .product-price {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 10px 0;
+  }
+
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #666;
+  }
+
+  .stars {
+    color: #f59e0b;
+  }
+
+  .product-description {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.6;
+    margin: 0 0 20px 0;
+  }
+
+  .product-availability {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 30px;
+    font-size: 14px;
+  }
+
+  .availability-badge {
+    width: 10px;
+    height: 10px;
+    background-color: #10b981;
+    border-radius: 50%;
+  }
+
+  .availability-text {
+    color: #10b981;
+    font-weight: 600;
+  }
+
+  .product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .variant-select {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+    background-color: #fff;
+    transition: border-color 0.3s ease;
+  }
+
+  .variant-select:hover {
+    border-color: #999;
+  }
+
+  .quantity-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .quantity-input {
+    width: 80px;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .quantity-button {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    width: 35px;
+    height: 35px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+  }
+
+  .quantity-button:hover {
+    background: #e8e8e8;
+  }
+
+  .add-to-cart-btn {
+    padding: 15px 30px;
+    background-color: #000;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .add-to-cart-btn:hover {
+    background-color: #333;
+  }
+
+  .add-to-cart-btn:active {
+    transform: scale(0.98);
+  }
+
+  .product-features {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .feature {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .feature-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .feature-text {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 768px) {
+    .product-container {
+      flex-direction: column;
+      gap: 30px;
+      margin: 20px auto;
+    }
+
+    .product-title {
+      font-size: 24px;
+    }
+
+    .product-price {
+      font-size: 20px;
+    }
+  }
+</style>
+
+<div class="product-container">
+  <!-- Left Side: Product Image -->
+  <div class="product-image-section">
+    <div class="product-image-wrapper">
+      <img 
+        src="{{ product.featured_image | img_url: 'large' }}" 
+        alt="{{ product.title }}" 
+        class="product-image"
+      >
+    </div>
+  </div>
+
+  <!-- Right Side: Product Details -->
+  <div class="product-details-section">
+    <h1 class="product-title">{{ product.title }}</h1>
+    
+    <div class="product-price">{{ product.price | money }}</div>
+    
+    <div class="product-rating">
+      <span class="stars">★★★★★</span>
+      <span>(324 reviews)</span>
+    </div>
+
+    <p class="product-description">
+      {{ product.description | truncate: 150 }}
+    </p>
+
+    <div class="product-availability">
+      <div class="availability-badge"></div>
+      <span class="availability-text">In Stock</span>
+    </div>
+
+    <!-- Product Form -->
+    <form action="{{ routes.cart_add_url }}" method="post" class="product-form" enctype="multipart/form-data">
+      {% if product.variants.size > 1 %}
+        <div class="form-group">
+          <label class="form-label">Variant</label>
+          <select name="id" class="variant-select" required>
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}">
+                {{ variant.title }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      {% else %}
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+      {% endif %}
+
+      <div class="form-group">
+        <label class="form-label">Quantity</label>
+        <div class="quantity-wrapper">
+          <button type="button" class="quantity-button" onclick="decrementQuantity()">−</button>
+          <input type="number" name="quantity" id="quantity-input" class="quantity-input" value="1" min="1">
+          <button type="button" class="quantity-button" onclick="incrementQuantity()">+</button>
+        </div>
+      </div>
+
+      <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+    </form>
+
+    <script>
+      function incrementQuantity() {
+        const input = document.getElementById('quantity-input');
+        input.value = parseInt(input.value) + 1;
+      }
+
+      function decrementQuantity() {
+        const input = document.getElementById('quantity-input');
+        if (parseInt(input.value) > 1) {
+          input.value = parseInt(input.value) - 1;
+        }
+      }
+    </script>
+
+    <!-- Product Features -->
+    <div class="product-features">
+      <div class="feature">
+        <span class="feature-icon">✓</span>
+        <span class="feature-text">Free shipping on orders over $100</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">✓</span>
+        <span class="feature-text">30-day money-back guarantee</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">✓</span>
+        <span class="feature-text">2-year warranty included</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.product",
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

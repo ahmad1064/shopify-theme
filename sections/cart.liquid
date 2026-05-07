@@ -1,0 +1,400 @@
+{% comment %}
+  This section is used in the cart template to render /cart page with an
+  overview of the items in customer's cart.
+
+  https://shopify.dev/docs/storefronts/themes/architecture/templates/cart
+{% endcomment %}
+
+<style>
+  .cart-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  .cart-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .cart-header h1 {
+    font-size: 32px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+  }
+
+  .cart-content {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .cart-items {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  .empty-cart {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+  }
+
+  .empty-cart p {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .empty-cart a {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.3s;
+  }
+
+  .empty-cart a:hover {
+    background: #0056b3;
+  }
+
+  .cart-item {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    background: white;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    border: 1px solid #e5e5e5;
+    transition: box-shadow 0.3s;
+  }
+
+  .cart-item:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .item-image {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    background: #f0f0f0;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .item-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .item-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 8px 0;
+    text-decoration: none;
+  }
+
+  .item-title:hover {
+    color: #007bff;
+  }
+
+  .item-price {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 12px;
+  }
+
+  .item-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: fit-content;
+  }
+
+  .quantity-control button {
+    background: none;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #666;
+    transition: background 0.2s;
+  }
+
+  .quantity-control button:hover {
+    background: #f0f0f0;
+  }
+
+  .quantity-input {
+    width: 45px;
+    border: none;
+    text-align: center;
+    font-size: 14px;
+    padding: 4px;
+  }
+
+  .item-line-total {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    min-width: 100px;
+    text-align: right;
+  }
+
+  .remove-btn {
+    padding: 6px 12px;
+    background: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.3s;
+  }
+
+  .remove-btn:hover {
+    background: #cc0000;
+  }
+
+  .cart-summary {
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 25px;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+  }
+
+  .summary-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 20px 0;
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #666;
+  }
+
+  .summary-row.subtotal {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .summary-row.total {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-top: 15px;
+    margin-bottom: 20px;
+  }
+
+  .checkout-btn {
+    width: 100%;
+    padding: 14px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .checkout-btn:hover {
+    background: #218838;
+  }
+
+  .checkout-btn:active {
+    background: #1e7e34;
+  }
+
+  .continue-shopping {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    padding: 12px;
+    color: #007bff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+  }
+
+  .continue-shopping:hover {
+    color: #0056b3;
+  }
+
+  .update-btn {
+    padding: 8px 16px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.3s;
+  }
+
+  .update-btn:hover {
+    background: #0056b3;
+  }
+
+  @media (max-width: 768px) {
+    .cart-content {
+      grid-template-columns: 1fr;
+    }
+
+    .cart-summary {
+      position: static;
+    }
+
+    .cart-item {
+      flex-wrap: wrap;
+    }
+
+    .item-line-total {
+      width: 100%;
+      order: 3;
+    }
+  }
+</style>
+
+<div class="cart-container">
+  <div class="cart-header">
+    <h1>{{ 'cart.title' | t }}</h1>
+  </div>
+
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post" class="cart-form">
+      <div class="cart-content">
+        <div class="cart-items">
+          {% for item in cart.items %}
+            <div class="cart-item">
+              <div class="item-image">
+                {% if item.image %}
+                  <img src="{{ item.image | image_url: width: 150 }}" alt="{{ item.title }}">
+                {% else %}
+                  <div style="width: 100%; height: 100%; background: #f0f0f0;"></div>
+                {% endif %}
+              </div>
+
+              <div class="item-details">
+                <div>
+                  <a href="{{ item.url }}" class="item-title">{{ item.product.title }}</a>
+                  {% if item.variant.title != 'Default Title' %}
+                    <p class="item-price">{{ item.variant.title }}</p>
+                  {% endif %}
+                  <p class="item-price">{{ item.price | money }}</p>
+                </div>
+              </div>
+
+              <div class="item-controls">
+                <div class="quantity-control">
+                  <button type="button" onclick="decreaseQuantity(this, {{ item.key }})">-</button>
+                  <input type="number" class="quantity-input" name="updates[]" value="{{ item.quantity }}" min="0" data-item-key="{{ item.key }}">
+                  <button type="button" onclick="increaseQuantity(this, {{ item.key }})">+</button>
+                </div>
+                <div class="item-line-total">{{ item.final_line_price | money }}</div>
+                <a href="{{ item.url_to_remove }}" class="remove-btn">Remove</a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="cart-summary">
+          <h3 class="summary-title">Order Summary</h3>
+
+          <div class="summary-row subtotal">
+            <span>Subtotal</span>
+            <span>{{ cart.items_subtotal_price | money }}</span>
+          </div>
+
+          {% if cart.cart_level_discount_applications.size > 0 %}
+            <div class="summary-row">
+              <span>Discounts</span>
+              <span>-{{ cart.total_discount | money }}</span>
+            </div>
+          {% endif %}
+
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>Calculated at checkout</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Tax</span>
+            <span>Calculated at checkout</span>
+          </div>
+
+          <div class="summary-row total">
+            <span>Total</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+
+          <button type="submit" name="checkout" class="checkout-btn">
+            Proceed to Checkout
+          </button>
+
+          <a href="/collections/all" class="continue-shopping">Continue Shopping</a>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 20px;">
+        <button type="submit" class="update-btn" name="update">Update Cart</button>
+      </div>
+    </form>
+
+    <script>
+      function increaseQuantity(btn, itemKey) {
+        const input = btn.parentElement.querySelector('.quantity-input');
+        input.value = parseInt(input.value) + 1;
+      }
+
+      function decreaseQuantity(btn, itemKey) {
+        const input = btn.parentElement.querySelector('.quantity-input');
+        if (parseInt(input.value) > 0) {
+          input.value = parseInt(input.value) - 1;
+        }
+      }
+    </script>
+  {% else %}
+    <div class="empty-cart">
+      <p>Your cart is empty</p>
+      <a href="/collections/all">Continue Shopping</a>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "t:general.cart",
+  "settings": []
+}
+{% endschema %}

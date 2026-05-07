@@ -1,0 +1,396 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+  header {
+    --header-height: 80px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    position: relative;
+    width: 100%;
+    z-index: 100;
+    border-bottom: 1px solid #f0f0f0;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  header.header--stuck {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  }
+
+  .header-spacer {
+    display: none;
+    height: var(--header-height);
+  }
+
+  header.header--stuck + .header-spacer {
+    display: block;
+  }
+
+  .header-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+  }
+
+  .logo {
+    font-size: 24px;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .logo-text-main {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .logo-text-sub {
+    font-size: 9px;
+    font-weight: 600;
+    color: #999;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .logo:hover {
+    transform: translateY(-2px);
+  }
+
+  .logo:hover .logo-icon {
+    box-shadow: 0 6px 16px rgba(255, 107, 53, 0.4);
+    transform: scale(1.05);
+  }
+
+  .nav-menu {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-menu a {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+
+  .nav-menu a:hover {
+    color: #007bff;
+  }
+
+  .nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #007bff;
+    transition: width 0.3s ease;
+  }
+
+  .nav-menu a:hover::after {
+    width: 100%;
+  }
+
+  .header-center {
+    flex: 1;
+    max-width: 400px;
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: #f9f9f9;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 8px 14px;
+    transition: all 0.3s ease;
+  }
+
+  .search-bar:focus-within {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+  }
+
+  .search-bar input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    color: #333;
+  }
+
+  .search-bar input::placeholder {
+    color: #999;
+  }
+
+  .search-icon {
+    color: #666;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .header-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    color: #333;
+    font-size: 18px;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+
+  .header-icon:hover {
+    color: #007bff;
+  }
+
+  .cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ff4444;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  .mobile-menu-toggle span {
+    width: 24px;
+    height: 2px;
+    background: #333;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  @media (max-width: 768px) {
+    header {
+      --header-height: 70px;
+    }
+
+    .header-wrapper {
+      padding: 0 15px;
+      height: 70px;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 20px;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      font-size: 20px;
+    }
+
+    .logo-text-main {
+      font-size: 18px;
+    }
+
+    .logo-text-sub {
+      font-size: 8px;
+    }
+
+    .header-left {
+      gap: 20px;
+    }
+
+    .nav-menu {
+      display: none;
+    }
+
+    .header-center {
+      display: none;
+    }
+
+    .mobile-menu-toggle {
+      display: flex;
+    }
+
+    .header-right {
+      gap: 15px;
+    }
+  }
+</style>
+
+<header>
+  <div class="header-wrapper">
+    <!-- Left: Logo & Navigation -->
+    <div class="header-left">
+      <a href="{{ routes.root_url }}" class="logo">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-text">
+          <span class="logo-text-main">IronPulse</span>
+          <span class="logo-text-sub">Premium Fitness</span>
+        </div>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu">
+          {% if section.settings.menu.links and section.settings.menu.links.size > 0 %}
+            {% for link in section.settings.menu.links %}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {% endfor %}
+          {% else %}
+            <li><a href="{{ routes.root_url }}">Home</a></li>
+            <li><a href="/collections/all">Collections</a></li>
+            <li><a href="/pages/contact-us">Contact</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Center: Search Bar -->
+    <div class="header-center">
+      <form action="{{ routes.search_url }}" method="get" class="search-bar">
+        <input 
+          type="text" 
+          name="q" 
+          placeholder="Search products..." 
+          aria-label="Search"
+        >
+        <button type="submit" class="search-icon" aria-label="Search">🔍</button>
+      </form>
+    </div>
+
+    <!-- Right: Icons -->
+    <div class="header-right">
+      {% if shop.customer_accounts_enabled %}
+        <a href="{{ routes.account_login_url }}" class="header-icon" title="{{ 'customers.login.title' | t }}" aria-label="{{ 'customers.login.title' | t }}">
+          👤
+        </a>
+      {% endif %}
+
+      <a href="{{ routes.cart_url }}" class="header-icon" title="Cart">
+        🛒
+        {% if cart.item_count > 0 %}
+          <span class="cart-count">{{ cart.item_count }}</span>
+        {% endif %}
+      </a>
+
+      <button class="header-icon mobile-menu-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="header-spacer"></div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var header = document.querySelector('header');
+    if (!header) return;
+
+    var scrollThreshold = 10;
+
+    function updateHeaderSticky() {
+      if (window.scrollY > scrollThreshold) {
+        header.classList.add('header--stuck');
+      } else {
+        header.classList.remove('header--stuck');
+      }
+    }
+
+    updateHeaderSticky();
+    window.addEventListener('scroll', updateHeaderSticky);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "t:general.header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu"
+    },
+    {
+      "type": "link_list",
+      "id": "customer_account_menu",
+      "label": "t:labels.customer_account_menu",
+      "default": "customer-account-main-menu"
+    }
+  ]
+}
+{% endschema %}
